@@ -104,7 +104,6 @@ For local-only demos, you can bypass this by setting:
 - `NODE_ENV` to any non-production value
 
 Docker note: the provided `docker-compose.yml` already enables this development override for the backend service.
-On-screen walkthrough cue: open this API section while narrating that `INTERNAL_INGEST_API_KEY` is the secure default and `ALLOW_UNSECURED_INGEST_IN_DEV` is local-demo-only.
 
 ### Analytics (Bearer token required)
 - `GET /api/v1/analytics/overview?from=YYYY-MM-DD&to=YYYY-MM-DD`
@@ -309,14 +308,8 @@ Latest local sample (March 28, 2026; Docker, MacBook dev env):
 ## Video Walkthrough
 
 - Loom link:  
-  `https://www.loom.com/share/7e7a2d6420a84ff8bf38f8e287e74889`
+  `https://www.loom.com/share/85ed065e68424b70818d0377dfc51d05`
 
-### Recording Checklist
-
-1. Demo login and dashboard overview.
-2. Show traffic simulation and real-time activity updates.
-3. Walk through ingestion idempotency + pre-aggregation logic.
-4. Explain major trade-offs and what you would scale next.
 
 ## Time Spent
 
