@@ -1,0 +1,150 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-base: #050505;
+    --bg-card: rgba(10, 10, 10, 0.5);
+    --border-glass: rgba(255, 255, 255, 0.05);
+    --border-glow: rgba(255, 255, 255, 0.15);
+    --text-primary: #f8fafc;
+    --text-muted: #94a3b8;
+  }
+  
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Space Grotesk', -apple-system, sans-serif;
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+}
+
+@layer utilities {
+  .noise-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    pointer-events: none;
+    z-index: 50;
+    opacity: 0.025;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  }
+
+  .radial-gradient-bg {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(circle at 50% -20%, rgba(99, 102, 241, 0.12), transparent 60%),
+                radial-gradient(circle at -20% 80%, rgba(59, 130, 246, 0.08), transparent 50%),
+                radial-gradient(circle at 120% 80%, rgba(16, 185, 129, 0.04), transparent 50%);
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  /* Glass Card */
+  .bento-card {
+    background: linear-gradient(180deg, rgba(18, 18, 18, 0.6) 0%, rgba(8, 8, 8, 0.8) 100%);
+    border: 1px solid var(--border-glass);
+    border-radius: 20px;
+    box-shadow: 0 4px 24px -1px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .bento-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    box-shadow: inset 0 0 0 1px transparent;
+    border-radius: inherit;
+    transition: box-shadow 0.4s ease;
+    pointer-events: none;
+  }
+
+  .bento-card:hover {
+    transform: translateY(-1px);
+    border-color: rgba(255,255,255,0.08);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  }
+
+  .bento-card:hover::after {
+    box-shadow: inset 0 0 0 1px var(--border-glow);
+  }
+
+  /* Inner Card Glare */
+  .glare {
+    position: absolute;
+    width: 200%;
+    height: 100%;
+    top: 0; left: -100%;
+    background: linear-gradient(115deg, transparent 20%, rgba(255,255,255,0.02) 50%, transparent 80%);
+    pointer-events: none;
+    transform: skewX(-20deg);
+  }
+  .bento-card:hover .glare {
+    animation: shine 1.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+  
+  @keyframes shine {
+    100% { left: 100%; }
+  }
+
+  /* Custom Scrollbar */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 3px;
+    height: 3px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 4px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.12);
+  }
+
+  .text-gradient {
+    background: linear-gradient(to right, #ffffff, #a1a1aa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  
+  .shimmer-bg {
+    background: linear-gradient(90deg, rgba(255,255,255,0.02) 25%, rgba(255,255,255,0.06) 50%, rgba(255,255,255,0.02) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite linear;
+  }
+
+  @keyframes shimmer {
+    from { background-position: 200% 0; }
+    to { background-position: -200% 0; }
+  }
+
+  /* Slide-in for new telemetry events */
+  @keyframes slideInLeft {
+    from { opacity: 0; transform: translateX(-12px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  .animate-slide-in {
+    animation: slideInLeft 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  /* Event type left borders */
+  .border-l-blue-500 { border-left-color: #3b82f6; }
+  .border-l-amber-500 { border-left-color: #f59e0b; }
+  .border-l-rose-500 { border-left-color: #f43f5e; }
+  .border-l-violet-500 { border-left-color: #8b5cf6; }
+  .border-l-emerald-500 { border-left-color: #10b981; }
+}

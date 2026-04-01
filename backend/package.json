@@ -1,0 +1,46 @@
+{
+  "name": "amboras-analytics-backend",
+  "version": "1.0.0",
+  "description": "Store Analytics Backend - NestJS",
+  "private": true,
+  "scripts": {
+    "build": "rm -rf dist tsconfig.tsbuildinfo && nest build",
+    "start": "nest start",
+    "start:dev": "nest start --watch",
+    "start:prod": "node dist/main",
+    "start:worker": "node dist/worker",
+    "start:worker:dev": "nest start --watch --entryFile worker",
+    "test": "npm run test:unit && npm run test:integration",
+    "test:unit": "npm run build && node scripts/test-unit.js",
+    "test:integration": "node scripts/test-integration.js",
+    "benchmark:overview": "bash scripts/benchmark-overview.sh",
+    "benchmark:ingest": "node scripts/benchmark-ingest.js",
+    "benchmark:ingest:quick": "node scripts/benchmark-ingest.js --duration-sec 300",
+    "benchmark:ingest:soak": "node scripts/benchmark-ingest.js --duration-sec 1800",
+    "smoke:analytics": "bash scripts/smoke-analytics.sh"
+  },
+  "dependencies": {
+    "@nestjs/cache-manager": "^2.2.0",
+    "@nestjs/common": "^10.3.0",
+    "@nestjs/config": "^3.1.0",
+    "@nestjs/core": "^10.3.0",
+    "@nestjs/platform-express": "^10.3.0",
+    "@nestjs/platform-socket.io": "^10.3.0",
+    "@nestjs/typeorm": "^10.0.1",
+    "@nestjs/websockets": "^10.3.0",
+    "cache-manager": "^5.3.0",
+    "cache-manager-redis-yet": "^4.1.0",
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.14.0",
+    "pg": "^8.11.0",
+    "reflect-metadata": "^0.2.1",
+    "rxjs": "^7.8.0",
+    "socket.io": "^4.7.0",
+    "typeorm": "^0.3.19"
+  },
+  "devDependencies": {
+    "@nestjs/cli": "^10.3.0",
+    "@types/node": "^20.10.0",
+    "typescript": "^5.3.0"
+  }
+}

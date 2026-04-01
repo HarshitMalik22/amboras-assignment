@@ -1,0 +1,42 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+backend/dist/
+frontend/.next/
+*.tsbuildinfo
+
+# Environment files (keep .example files)
+.env
+.env.local
+!.env.example
+!.env.local.example
+!backend/.env.example
+!frontend/.env.local.example
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Docker volumes
+pg_data/
+
+# Debug / logs
+npm-debug.log*
+yarn-error.log*
+*.log
+
+# Private scripts (not for submission)
+VIDEO_WALKTHROUGH_SCRIPT.md
+script.md
+
+# Misc
+*.tgz
+coverage/
+/tmp/
